@@ -1,0 +1,42 @@
+<h1>Editar Gasto</h1>
+
+<%= form_with model: @gasto, local: true do |form| %>
+  <% if @gasto.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@gasto.errors.count, "error") %> impidieron actualizar este gasto:</h2>
+      <ul>
+        <% @gasto.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nombre, "Concepto / Nombre" %><br>
+    <%= form.text_field :nombre %>
+  </div>
+
+  <div>
+    <%= form.label :monto, "Monto del Gasto" %><br>
+    <%= form.number_field :monto, step: "0.01" %>
+  </div>
+
+  <div>
+    <%= form.label :fecha, "Fecha" %><br>
+    <%= form.date_field :fecha %>
+  </div>
+
+  <div style="margin-top: 15px;">
+    <%= form.label :sobre_id, "Seleccionar Sobre de Origen" %><br>
+    <%= form.collection_select :sobre_id, Sobre.all, :id, :nombre, prompt: "-- Elige un sobre --" %>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <%= form.submit "Actualizar Gasto" %>
+  </div>
+<% end %>
+
+<p style="margin-top: 15px;">
+  <%= link_to "Cancelar", gastos_path %>
+</p>

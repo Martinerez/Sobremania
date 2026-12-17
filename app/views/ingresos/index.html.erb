@@ -1,0 +1,32 @@
+<h1>Ingresos</h1>
+
+<p><%= link_to "Registrar nuevo ingreso", new_ingreso_path %></p>
+
+<% if @ingresos.any? %>
+  <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th>Monto</th>
+        <th>Descripción</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @ingresos.each do |ingreso| %>
+        <tr>
+          <td><%= ingreso.monto %></td>
+          <td><%= ingreso.nombre %></td> <!-- Cambiado de descripcion a nombre -->
+          <td><%= ingreso.tipo %></td>   <!-- O puedes mostrar el tipo si lo prefieres -->
+          <td><%= ingreso.fecha&.strftime("%d/%m/%Y") || ingreso.created_at.strftime("%d/%m/%Y") %></td>
+          <td>
+            <%= link_to "Ver", ingreso_path(ingreso) %> |
+            <%= link_to "Editar", edit_ingreso_path(ingreso) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No hay ingresos registrados todavía.</p>
+<% end %>

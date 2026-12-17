@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1920"
+   height="1080"
+   viewBox="0 0 1920 1080"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   inkscape:export-filename="background.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#000011"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#323232"
+     inkscape:document-units="px"
+     inkscape:export-bgcolor="#04040cff"
+     inkscape:zoom="0.16466422"
+     inkscape:cx="1922.0934"
+     inkscape:cy="300.61176"
+     inkscape:window-width="1366"
+     inkscape:window-height="705"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="1920"
+       height="1080"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient89"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#5a29d0;stop-opacity:1;"
+         offset="0"
+         id="stop88" />
+      <stop
+         style="stop-color:#1b0930;stop-opacity:0;"
+         offset="1"
+         id="stop89" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient85"
+       inkscape:collect="always">
+      <stop
+         style="stop-color:#4922aa;stop-opacity:1;"
+         offset="0"
+         id="stop86" />
+      <stop
+         style="stop-color:#100d43;stop-opacity:0;"
+         offset="1"
+         id="stop87" />
+    </linearGradient>
+    <linearGradient
+       id="swatch81"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#3b147b;stop-opacity:0.56078395;"
+         offset="0"
+         id="stop81" />
+    </linearGradient>
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient85"
+       id="radialGradient87"
+       cx="-27.158434"
+       cy="195.94292"
+       fx="-27.158434"
+       fy="195.94292"
+       r="582.04089"
+       gradientTransform="matrix(3.1689574,0,0,1.3394985,114.3293,-302.26039)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient85"
+       id="radialGradient87-4"
+       cx="-27.158434"
+       cy="195.94292"
+       fx="-27.158434"
+       fy="195.94292"
+       r="582.04089"
+       gradientTransform="matrix(3.1689574,0,0,1.3394985,195.4352,-502.86117)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient85"
+       id="radialGradient87-7"
+       cx="-27.158434"
+       cy="195.94292"
+       fx="-27.158434"
+       fy="195.94292"
+       r="582.04089"
+       gradientTransform="matrix(1.4047089,0,0,0.59376169,78.035914,-375.45884)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient85"
+       id="radialGradient87-7-4"
+       cx="-27.158434"
+       cy="195.94292"
+       fx="-27.158434"
+       fy="195.94292"
+       r="582.04089"
+       gradientTransform="matrix(1.4047089,0,0,0.59376169,39.020504,-360.3726)"
+       gradientUnits="userSpaceOnUse" />
+    <radialGradient
+       inkscape:collect="always"
+       xlink:href="#linearGradient89"
+       id="radialGradient87-7-4-9"
+       cx="-27.158434"
+       cy="195.94292"
+       fx="-27.158434"
+       fy="195.94292"
+       r="582.04089"
+       gradientTransform="matrix(1.6443688,-0.18543719,-0.1686254,-1.3512844,1760.3885,585.16293)"
+       gradientUnits="userSpaceOnUse" />
+  </defs>
+  <rect
+     style="display:inline;opacity:1;fill:#04040c;fill-opacity:1;stroke-width:2.348;stroke-dasharray:none"
+     id="rect89"
+     width="2034.4432"
+     height="1178.1552"
+     x="-42.510754"
+     y="-48.583721"
+     ry="1.4142135" />
+  <g
+     inkscape:label="Capa 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     style="display:inline">
+    <g
+       id="g88"
+       transform="matrix(0.76370863,-0.09769551,0.09769551,0.76370863,128.44294,44.007982)">
+      <ellipse
+         style="display:inline;opacity:1;mix-blend-mode:normal;fill:url(#radialGradient87);fill-opacity:1;stroke-width:5.7913"
+         id="path1"
+         cx="28.265482"
+         cy="-39.795078"
+         rx="1844.4628"
+         ry="779.64288"
+         transform="rotate(133.55187)" />
+      <ellipse
+         style="display:inline;mix-blend-mode:normal;fill:url(#radialGradient87-4);fill-opacity:1;stroke-width:5.7913"
+         id="path1-5"
+         cx="109.37138"
+         cy="-240.39586"
+         rx="1844.4628"
+         ry="779.64288"
+         transform="rotate(133.55187)" />
+      <ellipse
+         style="display:inline;mix-blend-mode:normal;fill:url(#radialGradient87-7);fill-opacity:1;stroke-width:2.56712"
+         id="path1-7"
+         cx="39.886265"
+         cy="-259.11533"
+         rx="817.59802"
+         ry="345.59357"
+         transform="rotate(133.55187)" />
+      <ellipse
+         style="display:inline;mix-blend-mode:normal;fill:url(#radialGradient87-7-4);fill-opacity:1;stroke-width:2.56712"
+         id="path1-7-1"
+         cx="0.87085491"
+         cy="-244.02908"
+         rx="817.59802"
+         ry="345.59357"
+         transform="rotate(133.55187)" />
+    </g>
+  </g>
+  <path
+     id="path1-7-1-2"
+     style="display:inline;mix-blend-mode:normal;fill:url(#radialGradient87-7-4-9);fill-opacity:1;stroke-width:4.21943"
+     d="M 899.2272,808.02984 A 735.74346,1037.5178 48.201811 0 0 1527.2896,706.9238 735.74346,1037.5178 48.201811 0 0 2273.5073,-317.42863 792.43062,963.29815 84.988193 0 1 2639.7791,217.49333 792.43062,963.29815 84.988193 0 1 1780.8369,1111.9256 792.43062,963.29815 84.988193 0 1 899.2272,808.02984 Z" />
+</svg>

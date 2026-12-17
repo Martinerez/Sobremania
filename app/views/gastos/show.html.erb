@@ -1,0 +1,23 @@
+<h1>Detalle del Gasto</h1>
+
+<p><strong>Concepto:</strong> <%= @gasto.nombre %></p>
+<p><strong>Monto Total:</strong> $<%= @gasto.monto %></p>
+<p><strong>Fecha:</strong> <%= @gasto.fecha %></p>
+
+<hr>
+
+<h3>Sobre asociado:</h3>
+<% if @gasto.sobres.any? %>
+  <ul>
+    <% @gasto.sobres.each do |sobre| %>
+      <li><strong><%= sobre.nombre %></strong></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Este gasto no está asociado a ningún sobre.</p>
+<% end %>
+
+<div style="margin-top: 20px;">
+  <%= link_to "Editar", edit_gasto_path(@gasto) %> |
+  <%= link_to "Volver al listado", gastos_path %>
+</div>

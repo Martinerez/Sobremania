@@ -1,0 +1,47 @@
+<h1><%= @sobre.nombre %></h1>
+
+<dl>
+  <dt>Tipo</dt>
+  <dd><%= @sobre.tipo_sobre.nombre %></dd>
+  <dt>Porcentaje de distribución</dt>
+  <dd><%= @sobre.porcentaje %>%</dd>
+  <% if @sobre.objetivo.present? %>
+    <dt>Objetivo</dt>
+    <dd><%= number_to_currency(@sobre.objetivo) %></dd>
+  <% end %>
+</dl>
+
+<h2>Ingresos asignados</h2>
+<% if @sobre_ingresos.any? %>
+  <ul>
+    <% @sobre_ingresos.each do |asignacion| %>
+      <li>
+        <%= asignacion.ingreso.fecha.strftime("%d/%m/%Y") %> —
+        <%= asignacion.ingreso.nombre.presence || asignacion.ingreso.tipo %>:
+        <%= number_to_currency(asignacion.monto) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No hay ingresos asignados a este sobre.</p>
+<% end %>
+
+<h2>Gastos asociados</h2>
+<% if @gasto_sobres.any? %>
+  <ul>
+    <% @gasto_sobres.each do |asignacion| %>
+      <li>
+        <%= asignacion.gasto.fecha.strftime("%d/%m/%Y") %> —
+        <%= asignacion.gasto.nombre %>:
+        <%= number_to_currency(asignacion.monto) %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No hay gastos asociados a este sobre.</p>
+<% end %>
+
+<p>
+  <%= link_to "Editar", edit_sobre_path(@sobre) %> |
+  <%= link_to "Volver a sobres", sobres_path %>
+</p>

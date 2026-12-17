@@ -1,0 +1,123 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.sobre-icono {
+  font-size: clamp(26px, 4vw, 34px);
+  margin-right: 8px;
+  vertical-align: middle;
+  color: var(--sobre-color, currentColor);
+
+  filter: drop-shadow(
+      0 0 6px
+        color-mix(in srgb, var(--sobre-color, currentColor) 80%, transparent)
+    )
+    drop-shadow(
+      0 15px 15px
+        color-mix(in srgb, var(--sobre-color, currentColor) 60%, transparent)
+    );
+}
+
+/* SOBRE FORM */
+#selector-iconos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: flex-start;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.icono-opcion {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(
+    --color-icono-activo,
+    var(--env-alquiler-icon-bg, #1d8cf8)
+  );
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  box-shadow:
+    0 0 6px
+      color-mix(in srgb, var(--color-icono-activo, #1d8cf8) 70%, transparent),
+    0 3px 8px
+      color-mix(in srgb, var(--color-icono-activo, #1d8cf8) 40%, transparent);
+}
+
+.icono-opcion:hover {
+  box-shadow:
+    0 0 9px
+      color-mix(in srgb, var(--color-icono-activo, #1d8cf8) 85%, transparent),
+    0 4px 12px
+      color-mix(in srgb, var(--color-icono-activo, #1d8cf8) 55%, transparent);
+}
+
+.icono-opcion.is-selected {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 3px
+      color-mix(in srgb, var(--color-icono-activo, #1d8cf8) 75%, transparent),
+    0 0 12px
+      color-mix(in srgb, var(--color-icono-activo, #1d8cf8) 90%, transparent);
+}
+
+.icono-opcion i {
+  font-size: 22px;
+  color: var(--env-alquiler-icon, #ffffff);
+}
+
+#selector-colores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  align-content: flex-start;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.color-opcion {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  box-shadow:
+    0 0 10px
+      color-mix(in srgb, var(--color-opcion, currentColor) 75%, transparent),
+    0 6px 14px
+      color-mix(in srgb, var(--color-opcion, currentColor) 45%, transparent);
+}
+
+.color-opcion:hover {
+  box-shadow:
+    0 0 14px
+      color-mix(in srgb, var(--color-opcion, currentColor) 70%, transparent),
+    0 8px 18px
+      color-mix(in srgb, var(--color-opcion, currentColor) 60%, transparent);
+}
+
+.color-opcion.is-selected {
+  border-color: transparent;
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 3px
+      color-mix(in srgb, var(--color-opcion, currentColor) 80%, transparent),
+    0 0 8px
+      color-mix(in srgb, var(--color-opcion, currentColor) 70%, transparent);
+}

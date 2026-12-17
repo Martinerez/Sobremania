@@ -1,0 +1,21 @@
+<header class="home-header">
+  <div class="home-header__brand">
+    <%= image_tag "logo.svg", alt: "Logo Sobremanía", class: "home-header__logo" %>
+
+    <div class="home-header__titles">
+      <h1 class="home-header__title">Sobremanía</h1>
+      <p class="home-header__subtitle">Tu control, en tus manos ✨</p>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="theme-toggle"
+    data-controller="theme-toggle"
+    data-action="click->theme-toggle#toggle"
+    aria-pressed="false"
+    aria-label="Alternar estado de modo oscuro"
+  >
+    <i class="ph-fill ph-moon theme-toggle__icon" aria-hidden="true"></i>
+  </button>
+</header>

@@ -1,0 +1,35 @@
+<section class="vista-sobre-bg">
+
+<h1>Sobres</h1>
+
+<p><%= link_to "Nuevo sobre", new_sobre_path %></p>
+
+<% if @sobres.any? %>
+  <ul>
+    <% @sobres.each do |sobre| %>
+      <% icon_name = sobre.icono.presence || "folder" %>
+      <% icon_color = sobre.color.presence || "#1d8cf8" %>
+
+      <li>
+        <!-- Icono dinámico con Phosphor Icons CSS -->
+        <i class="ph-fill ph-<%= icon_name.downcase %> sobre-icono" style="color: <%= icon_color %>;"></i>
+
+        <strong><%= link_to sobre.nombre, detalle_sobre_path(sobre) %></strong>
+        — <%= sobre.porcentaje %>%
+        (<%= sobre.tipo_sobre.nombre %>)
+
+        <!-- Saldo actual calculado dinámicamente desde el modelo -->
+        — <strong>Saldo Disponible: <%= number_to_currency(sobre.saldo_actual) %></strong>
+
+        <% if sobre.objetivo.present? %>
+          — Objetivo: <%= number_to_currency(sobre.objetivo) %>
+        <% end %>
+
+        <%= link_to "Editar", edit_sobre_path(sobre) %>
+        <%= link_to "Eliminar", sobre_path(sobre), data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro?" } %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Aún no hay sobres registrados.</p>
+<% end %>

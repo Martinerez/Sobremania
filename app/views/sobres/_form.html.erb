@@ -1,0 +1,264 @@
+<%= form_with model: @sobre, local: true do |form| %>
+  <% if @sobre.errors.any? %>
+    <div role="alert" style="color: red; margin-bottom: 15px;">
+      <h2>No se pudo guardar el sobre (<%= @sobre.errors.count %> errores):</h2>
+      <ul>
+        <% @sobre.errors.full_messages.each do |mensaje| %>
+          <li><%= mensaje %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :tipo_sobre_id, "Tipo de sobre" %>
+    <%= form.collection_select :tipo_sobre_id, @tipos_sobre, :id, :nombre, { prompt: "Selecciona un tipo" }, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :nombre, "Nombre" %>
+    <%= form.text_field :nombre, required: true %>
+  </div>
+
+  <%
+    color_por_defecto = "#1d8cf8"
+    color_actual = (@sobre.color.presence || color_por_defecto).downcase
+
+    colores_disponibles = [
+      { nombre: "Azul",     hex: "#1d8cf8", css_var: "var(--env-azul-icon-bg)" },
+      { nombre: "Verde",    hex: "#16a34a", css_var: "var(--env-verde-icon-bg)" },
+      { nombre: "Morado",   hex: "#7c3aed", css_var: "var(--env-morado-icon-bg)" },
+      { nombre: "Naranja",  hex: "#f97316", css_var: "var(--env-naranja-icon-bg)" },
+      { nombre: "Rojo",     hex: "#ef4444", css_var: "var(--env-rojo-icon-bg)" },
+      { nombre: "Amarillo", hex: "#eab308", css_var: "var(--env-amarrillo-icon-bg)" }
+    ]
+
+    iconos_disponibles = [
+      "wallet", "house", "piggy-bank", "car", "shopping-cart",
+      "credit-card", "money", "briefcase", "graduation-cap", "heart",
+      "fork-knife", "airplane", "gift", "lightning", "phone",
+      "t-shirt", "book", "laptop", "first-aid", "tag",
+      "game-controller", "basketball", "bicycle", "coffee", "video-camera",
+      "music-notes", "chart-line", "vault", "coins", "receipt",
+      "spray-bottle", "barbell", "paw-print", "bus", "train",
+      "backpack", "scissors", "sparkle", "film-slate", "hammer",
+      "shield-check", "bank"
+    ]
+  %>
+
+  <!-- SECCIÓN: SELECTOR VISUAL DE ICONOS -->
+  <div style="margin: 20px 0;">
+    <label style="display: block; font-weight: bold; margin-bottom: 8px;">Selecciona un Icono</label>
+
+    <%= form.hidden_field :icono, id: "sobre_icono_input" %>
+
+    <div id="selector-iconos"
+     data-color-actual="<%= color_actual %>"
+     style="--color-icono-activo: <%= color_actual %>;">
+
+      <% iconos_disponibles.each do |nombre_icono| %>
+        <div role="button"
+             tabindex="0"
+             class="icono-opcion"
+             data-icono="<%= nombre_icono %>"
+             style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; background-color: var(--color-icono-activo, <%= color_actual %>); transition: all 0.2s;">
+          <i class="ph-fill ph-<%= nombre_icono %>" style="font-size: 22px; color: #ffffff;"></i>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: SELECTOR VISUAL DE COLORES (SELECCIÓN ÚNICA) -->
+  <div style="margin: 20px 0;">
+    <label style="display: block; font-weight: bold; margin-bottom: 8px;">Selecciona un Color</label>
+
+    <%= form.hidden_field :color, value: color_actual, id: "sobre_color_input" %>
+
+    <div id="selector-colores" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+      <% colores_disponibles.each do |c| %>
+        <div role="button"
+             tabindex="0"
+             class="color-opcion"
+             title="<%= c[:nombre] %>"
+             data-color="<%= c[:hex] %>"
+             style="--color-opcion: <%= c[:hex] %>; display: inline-block; flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; background-color: <%= c[:hex] %>; border: 2px solid transparent; cursor: pointer; transition: all 0.2s;">
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Checkbox para decidir si participa en el porcentaje -->
+  <div style="margin-top: 15px;">
+    <%= form.check_box :tiene_porcentaje, id: "tiene_porcentaje_checkbox" %>
+    <%= form.label :tiene_porcentaje, "Incluir en la distribución del porcentaje (Suma 100%)" %>
+  </div>
+
+  <!-- Campos condicionales de porcentaje -->
+  <div id="campos_porcentaje" style="margin-top: 10px;">
+    <div>
+      <%= form.label :porcentaje, "Porcentaje que tendrá este sobre" %>
+      <%= form.number_field :porcentaje, min: 0, max: 100, step: 0.01, id: "sobre_porcentaje" %>
+    </div>
+
+    <div style="margin-top: 10px;">
+      <%= form.label :sobre_a_reducir_id, "¿A qué sobre existente se le restará este porcentaje?" %>
+      <%= form.collection_select :sobre_a_reducir_id, @sobres_disponibles, :id, lambda { |s| "#{s.nombre} (#{s.porcentaje}%)" }, { prompt: "Selecciona el sobre a reducir" } %>
+      <small style="display: block; color: gray;">Ej: Si eliges Gastos Básicos (que tiene 50%) y este nuevo sobre es 10%, Gastos Básicos quedará automáticamente en 40%.</small>
+    </div>
+  </div>
+
+  <div style="margin-top: 15px;">
+    <%= form.label :objetivo, "Objetivo (opcional)" %>
+    <%= form.number_field :objetivo, min: 0.01, step: 0.01 %>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <%= form.submit %>
+  </div>
+<% end %>
+
+<script>
+  function iniciarSelectorIconos() {
+    const inputIcono = document.getElementById("sobre_icono_input");
+    const contenedorIconos = document.getElementById("selector-iconos");
+    const opcionesIcono = document.querySelectorAll(".icono-opcion");
+
+    const inputColor = document.getElementById("sobre_color_input");
+    const opcionesColor = document.querySelectorAll(".color-opcion");
+
+    if (!inputIcono || opcionesIcono.length === 0) return;
+
+    const colorInicial = (inputColor && inputColor.value.trim() !== "")
+      ? inputColor.value.trim().toLowerCase()
+      : "#1d8cf8";
+
+    if (inputColor) {
+      inputColor.value = colorInicial;
+    }
+
+    if (contenedorIconos) {
+      contenedorIconos.style.setProperty("--color-icono-activo", colorInicial);
+    }
+
+    opcionesIcono.forEach(opcion => {
+      opcion.replaceWith(opcion.cloneNode(true));
+    });
+
+    opcionesColor.forEach(opcionColor => {
+      opcionColor.replaceWith(opcionColor.cloneNode(true));
+    });
+
+    const opcionesIconoLimpias = document.querySelectorAll(".icono-opcion");
+    const opcionesColorLimpias = document.querySelectorAll(".color-opcion");
+
+    function marcarIconoSeleccionado(elemento) {
+      elemento.classList.add("is-selected");
+      elemento.style.borderColor = "#ffffff";
+      elemento.style.removeProperty("box-shadow");
+      elemento.style.transform = "scale(1.08)";
+      elemento.style.opacity = "1";
+    }
+
+    function resetearEstilosIconos() {
+      opcionesIconoLimpias.forEach(opt => {
+        opt.classList.remove("is-selected");
+        opt.style.borderColor = "transparent";
+        opt.style.removeProperty("box-shadow");
+        opt.style.transform = "scale(0.96)";
+        opt.style.opacity = "0.75";
+      });
+    }
+
+    function marcarColorSeleccionado(elemento) {
+      const hex = (elemento.getAttribute("data-color") || "#1d8cf8").toLowerCase();
+      elemento.classList.add("is-selected");
+      elemento.style.setProperty("--color-opcion", hex);
+      elemento.style.backgroundColor = hex;
+      elemento.style.borderColor = "#ffffff";
+      elemento.style.removeProperty("box-shadow");
+      elemento.style.transform = "scale(1.12)";
+    }
+
+    function resetearEstilosColores() {
+      opcionesColorLimpias.forEach(opt => {
+        const hex = (opt.getAttribute("data-color") || "#1d8cf8").toLowerCase();
+        opt.classList.remove("is-selected");
+        opt.style.setProperty("--color-opcion", hex);
+        opt.style.backgroundColor = hex;
+        opt.style.borderColor = "transparent";
+        opt.style.removeProperty("box-shadow");
+        opt.style.transform = "scale(1)";
+      });
+    }
+
+    function aplicarColorACirculos(nuevoColor) {
+      const colorNormalizado = (nuevoColor || "#1d8cf8").toLowerCase();
+      if (inputColor) {
+        inputColor.value = colorNormalizado;
+      }
+      if (contenedorIconos) {
+        contenedorIconos.style.setProperty("--color-icono-activo", colorNormalizado);
+      }
+      opcionesIconoLimpias.forEach(opt => {
+        opt.style.backgroundColor = colorNormalizado;
+      });
+    }
+
+    resetearEstilosIconos();
+    aplicarColorACirculos(colorInicial);
+
+    const iconoGuardado = inputIcono.value.trim();
+    if (iconoGuardado !== "") {
+      opcionesIconoLimpias.forEach(opcion => {
+        if (opcion.getAttribute("data-icono") === iconoGuardado) {
+          marcarIconoSeleccionado(opcion);
+        }
+      });
+    }
+
+    opcionesIconoLimpias.forEach(opcion => {
+      opcion.addEventListener("click", () => {
+        resetearEstilosIconos();
+        marcarIconoSeleccionado(opcion);
+        inputIcono.value = opcion.getAttribute("data-icono");
+      });
+    });
+
+    resetearEstilosColores();
+    opcionesColorLimpias.forEach(opcionColor => {
+      if ((opcionColor.getAttribute("data-color") || "").toLowerCase() === colorInicial) {
+        marcarColorSeleccionado(opcionColor);
+      }
+    });
+
+    opcionesColorLimpias.forEach(opcionColor => {
+      opcionColor.addEventListener("click", () => {
+        resetearEstilosColores();
+        marcarColorSeleccionado(opcionColor);
+        aplicarColorACirculos(opcionColor.getAttribute("data-color"));
+      });
+    });
+
+    const checkbox = document.getElementById("tiene_porcentaje_checkbox");
+    const contenedor = document.getElementById("campos_porcentaje");
+    const inputPorcentaje = document.getElementById("sobre_porcentaje");
+
+    function togglePorcentaje() {
+      if (!checkbox || !contenedor) return;
+      if (checkbox.checked) {
+        contenedor.style.display = "block";
+      } else {
+        contenedor.style.display = "none";
+        if (inputPorcentaje) inputPorcentaje.value = "0";
+      }
+    }
+
+    if (checkbox) {
+      checkbox.addEventListener("change", togglePorcentaje);
+      togglePorcentaje();
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", iniciarSelectorIconos);
+  document.addEventListener("turbo:load", iniciarSelectorIconos);
+</script>

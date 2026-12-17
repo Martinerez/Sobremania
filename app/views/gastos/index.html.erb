@@ -1,0 +1,36 @@
+<h1>Listado de Gastos</h1>
+
+<p><%= link_to "Registrar nuevo gasto", new_gasto_path %></p>
+
+<% if @gastos.any? %>
+  <table border="1" cellpadding="8" style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th>Monto</th>
+        <th>Concepto / Nombre</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @gastos.each do |gasto| %>
+        <tr>
+          <td>$<%= gasto.monto %></td>
+          <td><%= gasto.nombre %></td>
+          <td><%= gasto.fecha&.strftime("%d/%m/%Y") || gasto.created_at.strftime("%d/%m/%Y") %></td>
+          <td>
+            <%= link_to "Ver", gasto_path(gasto) %> |
+            <%= link_to "Editar", edit_gasto_path(gasto) %> |
+            <%= link_to "Eliminar", gasto_path(gasto), data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro de eliminar este gasto?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No hay gastos registrados todavía.</p>
+<% end %>
+
+<p style="margin-top: 20px;">
+  <%= link_to "Volver a Sobres", sobres_path %>
+</p>

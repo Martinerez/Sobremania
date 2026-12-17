@@ -1,0 +1,92 @@
+<h1>Registrar Nuevo Ingreso</h1>
+
+<%= form_with model: @ingreso, local: true do |form| %>
+  <% if @ingreso.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@ingreso.errors.count, "error") %> impidieron guardar este ingreso:</h2>
+      <ul>
+        <% @ingreso.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :nombre, "Descripción" %><br>
+    <%= form.text_field :nombre %>
+  </div>
+
+  <div>
+    <%= form.label :monto, "Monto" %><br>
+    <%= form.number_field :monto, step: "0.01" %>
+  </div>
+
+  <div>
+    <%= form.label :tipo, "Tipo de Ingreso" %><br>
+    <%= form.select :tipo, [
+          ['Salario / Fijo', 'Salario'], 
+          ['Freelance / Extra', 'Freelance'], 
+          ['Regalo / Bono', 'Regalo'], 
+          ['Otro', 'Otro']
+        ], prompt: "-- Selecciona el tipo --" %>
+  </div>
+
+  <div>
+    <%= form.label :fecha, "Fecha" %><br>
+    <%= form.date_field :fecha %>
+  </div>
+
+  <hr>
+  <h3>Destino del Ingreso</h3>
+
+  <div>
+    <%= form.radio_button :tipo_destino, "automatico", checked: true, id: "destino_automatico" %>
+    <%= form.label :tipo_destino_automatico, "Distribución automática (porcentajes de los sobres)" %>
+  </div>
+
+  <div style="margin-top: 8px;">
+    <%= form.radio_button :tipo_destino, "sobre", id: "destino_sobre" %>
+    <%= form.label :tipo_destino_sobre, "Asignar todo a un sobre en específico" %>
+  </div>
+
+  <!-- Selector del sobre (Aparece únicamente si se selecciona la opción de un solo sobre) -->
+  <div id="campo_sobre_especifico" style="margin-top: 15px; display: none;">
+    <%= form.label :sobre_especifico_id, "Selecciona el sobre destino:" %><br>
+    <%= form.collection_select :sobre_especifico_id, Sobre.all, :id, :nombre, prompt: "-- Elige un sobre --" %>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <%= form.submit "Guardar Ingreso" %>
+  </div>
+<% end %>
+
+<script>
+  function setupIngresoForm() {
+    const radioAutomatico = document.getElementById("destino_automatico");
+    const radioSobre = document.getElementById("destino_sobre");
+    const campoSobre = document.getElementById("campo_sobre_especifico");
+
+    // Si no estamos en la página del formulario, salimos para evitar errores en otras vistas
+    if (!radioSobre || !campoSobre) return;
+
+    function actualizarVisibilidad() {
+      if (radioSobre.checked) {
+        campoSobre.style.display = "block";
+      } else {
+        campoSobre.style.display = "none";
+      }
+    }
+
+    // Escuchamos los cambios en los radio buttons
+    radioAutomatico.addEventListener("change", actualizarVisibilidad);
+    radioSobre.addEventListener("change", actualizarVisibilidad);
+
+    // Estado inicial al cargar la página o si hubo un error de validación
+    actualizarVisibilidad();
+  }
+
+  // Compatible tanto con cargas normales de HTML como con la navegación de Rails Turbo
+  document.addEventListener("DOMContentLoaded", setupIngresoForm);
+  document.addEventListener("turbo:load", setupIngresoForm);
+</script>

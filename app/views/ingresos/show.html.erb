@@ -1,0 +1,24 @@
+<h1>Detalle del Ingreso</h1>
+
+<p><strong>Nombre / Concepto:</strong> <%= @ingreso.nombre %></p>
+<p><strong>Monto Total:</strong> $<%= @ingreso.monto %></p>
+<p><strong>Tipo:</strong> <%= @ingreso.tipo %></p>
+<p><strong>Fecha:</strong> <%= @ingreso.fecha %></p>
+
+<hr>
+
+<h3>Distribución en Sobres:</h3>
+<% if @sobre_ingresos.any? %>
+  <ul>
+    <% @sobre_ingresos.each do |si| %>
+      <li><strong><%= si.sobre.nombre %>:</strong> $<%= si.monto %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Este ingreso no tiene distribución registrada.</p>
+<% end %>
+
+<div style="margin-top: 20px;">
+  <%= link_to "Editar", edit_ingreso_path(@ingreso) %> |
+  <%= link_to "Volver al listado", ingresos_path %>
+</div>

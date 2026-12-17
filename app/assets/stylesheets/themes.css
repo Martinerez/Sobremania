@@ -1,0 +1,117 @@
+:root {
+  /* Fondos y superficies - Modo Claro */
+  --app-bg-image: url("background_light.svg");
+  --bg-page: #f5f4fb;
+
+  --bg-surface: rgba(255, 255, 255, 0.88);
+  --bg-surface-elevated: #ffffff;
+  --bg-pill: rgba(241, 239, 252, 0.9);
+  --border-subtle: rgba(168, 152, 248, 0.25);
+
+  /* Textos - Modo Claro */
+  --text-primary: #14142b;
+  --text-secondary: #6e6c8f;
+  --text-muted: #8e8ca8;
+
+  /* Botón de tema y acentos - Modo Claro */
+  --toggle-bg: #f6f4ff;
+  --toggle-border: rgba(168, 152, 248, 0.35);
+  --toggle-icon: #facc15;
+  --accent-income: #16a34a;
+  --accent-expense: #ef4444;
+  --accent-transfer: #2563eb;
+
+  /* Sombras - Modo Claro */
+  --shadow-card: 0 10px 28px rgba(76, 29, 149, 0.06);
+  --shadow-btn: 0 6px 16px rgba(15, 23, 42, 0.12);
+
+  /* Sobres - Modo Claro */
+  --env-azul-bg: linear-gradient(135deg, #d7ecff 0%, #b5d9ff 100%);
+  --env-azul-icon-bg: #1d8cf8;
+  --env-azul-icon: #ffffff;
+
+  --env-verde-bg: linear-gradient(135deg, #dcfce7 0%, #b7f3cb 100%);
+  --env-verde-icon-bg: #16a34a;
+  --env-verde-icon: #ffffff;
+
+  --env-morado-bg: linear-gradient(135deg, #ede4ff 0%, #d4c2ff 100%);
+  --env-morado-icon-bg: #7c3aed;
+  --env-morado-icon: #ffffff;
+
+  --env-naranja-bg: linear-gradient(135deg, #ffedd5 0%, #fed09b 100%);
+  --env-naranja-icon-bg: #f97316;
+  --env-naranja-icon: #ffffff;
+
+  --env-rojo-bg: linear-gradient(135deg, #ffe4ea 0%, #feb8c8 100%);
+  --env-rojo-icon-bg: #ef4444;
+  --env-rojo-icon: #ffffff;
+
+  --env-amarrillo-bg: linear-gradient(135deg, #fef9c3 0%, #fde68a 100%);
+  --env-amarrillo-icon-bg: #eab308;
+  --env-amarrillo-icon: #ffffff;
+
+  /* Acciones inferiores - Modo Claro */
+  --action-expense-bg: linear-gradient(145deg, #f87171, #dc2626);
+  --action-transfer-bg: linear-gradient(145deg, #8b5cf6, #5b21b6);
+  --action-income-bg: linear-gradient(145deg, #34d399, #10b981);
+  --action-icon: #ffffff;
+}
+
+[data-theme="dark"],
+.theme-dark {
+  /* Fondos y superficies - Modo Oscuro */
+  --app-bg-image: url("background_darck.svg");
+  --bg-page: #050511;
+  --bg-surface: rgba(17, 19, 46, 0.78);
+  --bg-surface-elevated: rgba(24, 27, 62, 0.9);
+  --bg-pill: rgba(30, 34, 78, 0.75);
+  --border-subtle: rgba(129, 140, 248, 0.22);
+
+  /* Textos - Modo Oscuro */
+  --text-primary: #f8fafc;
+  --text-secondary: #a5b4fc;
+  --text-muted: #94a3b8;
+
+  /* Botón de tema y acentos - Modo Oscuro */
+  --toggle-bg: rgba(35, 32, 74, 0.85);
+  --toggle-border: rgba(139, 92, 246, 0.45);
+  --toggle-icon: #facc15;
+  --accent-income: #22c55e;
+  --accent-expense: #f87171;
+  --accent-transfer: #60a5fa;
+
+  /* Sombras - Modo Oscuro */
+  --shadow-card: 0 14px 32px rgba(2, 4, 20, 0.55);
+  --shadow-btn: 0 8px 20px rgba(0, 0, 0, 0.45);
+
+  /* Sobres - Modo Oscuro */
+  --env-azul-bg: linear-gradient(135deg, #1b2856 0%, #163b8c 100%);
+  --env-azul-icon-bg: #2563eb;
+  --env-azul-icon: #ffffff;
+
+  --env-verde-bg: linear-gradient(135deg, #123328 0%, #145c3b 100%);
+  --env-verde-icon-bg: #10b981;
+  --env-verde-icon: #ffffff;
+
+  --env-morado-bg: linear-gradient(135deg, #27174d 0%, #4c1d95 100%);
+  --env-morado-icon-bg: #7c3aed;
+  --env-morado-icon: #ffffff;
+
+  --env-naranja-bg: linear-gradient(135deg, #3b1e12 0%, #7c2d12 100%);
+  --env-naranja-icon-bg: #ea580c;
+  --env-naranja-icon: #ffffff;
+
+  --env-rojo-bg: linear-gradient(135deg, #3b1322 0%, #881337 100%);
+  --env-rojo-icon-bg: #e11d48;
+  --env-rojo-icon: #ffffff;
+
+  --env-amarrillo-bg: linear-gradient(135deg, #382c10 0%, #78350f 100%);
+  --env-amarrillo-icon-bg: #eab308;
+  --env-amarrillo-icon: #ffffff;
+
+  /* Acciones inferiores - Modo Oscuro */
+  --action-expense-bg: linear-gradient(145deg, #ef4444, #991b1b);
+  --action-transfer-bg: linear-gradient(145deg, #8b5cf6, #4c1d95);
+  --action-income-bg: linear-gradient(145deg, #22c55e, #15803d);
+  --action-icon: #ffffff;
+}

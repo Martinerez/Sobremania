@@ -1,0 +1,36 @@
+<h1>Nueva transferencia</h1>
+
+<%= form_with model: @movimiento, url: transferencias_path, local: true do |form| %>
+  <% if @movimiento.errors.any? %>
+    <div role="alert">
+      <h2>No se pudo registrar la transferencia (<%= @movimiento.errors.count %> errores):</h2>
+      <ul>
+        <% @movimiento.errors.full_messages.each do |mensaje| %>
+          <li><%= mensaje %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :sobre_origen_id, "Sobre de origen" %>
+    <%= form.collection_select :sobre_origen_id, @sobres, :id, :nombre, { prompt: "Selecciona un sobre" }, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :sobre_destino_id, "Sobre de destino" %>
+    <%= form.collection_select :sobre_destino_id, @sobres, :id, :nombre, { prompt: "Selecciona un sobre" }, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :monto, "Monto" %>
+    <%= form.number_field :monto, min: 0.01, step: 0.01, required: true %>
+  </div>
+
+  <div>
+    <%= form.label :fecha, "Fecha" %>
+    <%= form.date_field :fecha, required: true %>
+  </div>
+
+  <%= form.submit "Registrar transferencia" %>
+<% end %>
