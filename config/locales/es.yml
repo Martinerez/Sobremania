@@ -1,0 +1,9 @@
+es:
+  number:
+    currency:
+      format:
+        unit: "C$"
+        delimiter: ","
+        separator: "."
+        precision: 2
+        format: "%u %n"
